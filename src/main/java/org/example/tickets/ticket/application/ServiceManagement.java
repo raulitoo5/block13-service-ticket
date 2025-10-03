@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@FeignClient(url="http://microservice1:8082/", name = "tickets-service")
+@FeignClient(url="http://localhost:8080/", name = "tickets-service")
 public interface ServiceManagement {
     @GetMapping("/clients/{id}")
     ClientOutputDto getClientById(@PathVariable Long id);
