@@ -1,10 +1,10 @@
-package org.example.block13servicemanagement;
+package org.example.tickets;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class Block13ServiceManagementApplicationTests {
+class TicketApplicationTests {
 
     @Test
     void contextLoads() {
