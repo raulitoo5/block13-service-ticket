@@ -1,6 +1,7 @@
 package org.example.tickets.ticket.application;
 
 import lombok.extern.slf4j.Slf4j;
+import org.example.tickets.exception.CustomError;
 import org.example.tickets.exception.exceptions.DuplicateTicketException;
 import org.example.tickets.exception.exceptions.EntityNotFound;
 import org.example.tickets.exception.exceptions.TripCapacityExceededException;
@@ -12,6 +13,8 @@ import org.example.tickets.utils.dtos.ClientOutputDto;
 import org.example.tickets.utils.dtos.TripOutputDto;
 import org.example.tickets.utils.mapper.GlobalMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,18 +37,27 @@ public class TicketServiceImpl implements TicketService {
         ClientOutputDto clientOutputDto = serviceManagement.getClientById(idClient);
         TripOutputDto tripOutputDto = serviceManagement.getTripById(idTrip);
 
+        System.out.println("el cliente es: " + clientOutputDto);
+        System.out.println("el viaje es: " + tripOutputDto);
+
+
+
         // I put this check the first because it means that if exists a row with this data in tickets database
         // it means that also it will exists a travel with this data in the intermediate table (idClient, idTrip)
         // in the first microservice
         if(ticketsRepository.existsByPassengerIdAndArrivalDateAndTripDestinationAndTripOrigin(idClient,
                 tripOutputDto.getArrivalDate(), tripOutputDto.getDestination(), tripOutputDto.getOrigin())){
+            System.out.println("los datos ya existene n eadf");
             throw new DuplicateTicketException(Messages.DUPLICATE_TICKET);
         }
 
         try{
             serviceManagement.addClient(idTrip, idClient);
         } catch (EntityNotFound ex){
+            // I can throw this exception here because my project includes an ErrorHandler class.
             throw new EntityNotFound(ex.getMessage());
+            // If I didn’t have the ErrorHandler, I could handle the exception directly here instead.
+            // return new ResponseEntity<>(CustomError.builder().httpCode(404).message(ex.getMessage()).build(), HttpStatus.NOT_FOUND);
         } catch (TripCapacityExceededException ex){
             throw new TripCapacityExceededException(ex.getMessage());
         }
@@ -60,29 +72,17 @@ public class TicketServiceImpl implements TicketService {
                 .arrivalDate(tripOutputDto.getArrivalDate())
                 .build();
 
-        ticketsRepository.save(globalMapper.CreateTicketDtoToTicket(ticket));
+        System.out.println("The ticket object is: " + ticket);
 
-        return ticket;
-    }
+        Ticket create = globalMapper.CreateTicketDtoToTicket(ticket);
+        System.out.println("The ticket object after mapping is: " + create);
 
-    @Override
-    public ClientOutputDto getClientById(Long id){
-        ClientOutputDto clientOutputDto = serviceManagement.getClientById(id);
-
-        return clientOutputDto;
-    }
-
-    @Override
-    public List<Ticket> getAllTickets() {
-        System.out.println("hñafñddhaf");
-        try{
-            System.out.println("hjoladjfalsñfd");
-            List<Ticket> tickets = ticketsRepository.findAll();
+        try {
+            ticketsRepository.save(create);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-            return ticketsRepository.findAll();
+
+        return ticket;
     }
-
-
 }

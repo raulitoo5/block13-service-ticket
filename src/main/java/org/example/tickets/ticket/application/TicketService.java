@@ -8,6 +8,4 @@ import java.util.List;
 
 public interface TicketService {
     CreateTicketDto save(Long idTrip, Long idClient);
-    ClientOutputDto getClientById(Long id);
-    List<Ticket> getAllTickets();
 }
