@@ -34,7 +34,7 @@ Clone the repository
 ``` sh
 git clone https://gitlab.nfqsolutions.es/raul.cruz/block13-service-ticket.git
 cd block13-service-ticket
-git checkout feature/docker
+git checkout develop
 ```
 
 In this project we have several versions.
