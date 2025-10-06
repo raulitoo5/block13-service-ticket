@@ -37,17 +37,12 @@ services:
       - eureka
 
   tripclientservice:
-    image: management-service
+    image: tripclientservicee
     ports:
       ["8082:8080"]
     depends_on:
       - db
       - eureka
-    environment:
-      # 💡 SOLUCIÓN A LOCALHOST: Sobrescribimos la URL de Eureka
-      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka:8761/eureka/
-      - SPRING_APPLICATION_NAME=trip-client-microservice
-      - SERVER_PORT=8080 # Puerto interno de la aplicación Spring
 
   eureka:
     image: eureka
