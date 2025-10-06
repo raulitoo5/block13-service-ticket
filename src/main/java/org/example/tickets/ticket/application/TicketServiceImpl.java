@@ -4,7 +4,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.tickets.exception.exceptions.DuplicateTicketException;
 import org.example.tickets.exception.exceptions.EntityNotFound;
 import org.example.tickets.exception.exceptions.TripCapacityExceededException;
-import org.example.tickets.ticket.domain.Ticket;
 import org.example.tickets.ticket.infraestructure.controller.dto.input.CreateTicketDto;
 import org.example.tickets.ticket.infraestructure.repository.TicketsRepository;
 import org.example.tickets.utils.Messages;
@@ -14,8 +13,6 @@ import org.example.tickets.utils.mapper.GlobalMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Slf4j
 @Service
@@ -64,25 +61,4 @@ public class TicketServiceImpl implements TicketService {
 
         return ticket;
     }
-
-    @Override
-    public ClientOutputDto getClientById(Long id){
-        ClientOutputDto clientOutputDto = serviceManagement.getClientById(id);
-
-        return clientOutputDto;
-    }
-
-    @Override
-    public List<Ticket> getAllTickets() {
-        System.out.println("hñafñddhaf");
-        try{
-            System.out.println("hjoladjfalsñfd");
-            List<Ticket> tickets = ticketsRepository.findAll();
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
-            return ticketsRepository.findAll();
-    }
-
-
 }

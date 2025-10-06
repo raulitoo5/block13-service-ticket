@@ -71,5 +71,7 @@ The applications will starts at:
 - H2 Console (microservice trip-client): http://localhost:8080/h2-console
 - H2 Console (tickets microservice): http://localhost:8081/h2-console
 
+- Swagger endpoints(microservice trip-client): http://localhost:8080/swagger-ui/index.html#/
+- Swagger endpoints(tickets microservice): http://localhost:8081/swagger-ui/index.html#/
 
 
