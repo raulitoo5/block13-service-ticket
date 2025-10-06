@@ -1,15 +1,15 @@
-#server:
-#  port: 8081
-#eureka:
-#  client:
-#    service-url:
-#      defaultZone: http://localhost:8761/eureka/
-#
-#      # It indicates to eureka to register the service using its Ip direction
-#  instance:
-#    prefer-ip-address: true
-#
-#    #It indicates the name of the microservice in eureka
-#spring:
-#  application:
-#    name: tickets-microservice
+server:
+  port: 8081
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+      # It indicates to eureka to register the service using its Ip direction
+  instance:
+    prefer-ip-address: true
+
+    #It indicates the name of the microservice in eureka
+spring:
+  application:
+    name: tickets-microservice

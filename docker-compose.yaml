@@ -31,6 +31,9 @@ services:
       # Para conectarnos desde fuera a nuestro microservicio usamos el 8081.Por ejemplo
       # para acceder a los datos a través de postman usamos localhost://8081
       # Para conectarnos desde nuestra máqina a otros sitios lo hacemos a través del 8080
+
+      # Esto significa que todo lo que entre por el 8081 a nuestro localhost iré redirigido al
+      # al puerto 8080 dentro de nuestra red docker que es el puerto por donde se comunica spring
       [ "8081:8080" ]
     depends_on:
       - dbTickets
